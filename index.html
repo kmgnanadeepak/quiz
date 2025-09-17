@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Master - Test Your Knowledge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="header__title">Quiz Master</h1>
+            <p class="header__subtitle">Test Your Knowledge Across Different Topics</p>
+        </header>
+
+        <!-- Topic Selection Screen -->
+        <div id="topic-screen" class="screen active">
+            <div class="screen__content">
+                <h2 class="screen__title">Choose Your Topic</h2>
+                <div class="topic-grid">
+                    <button class="topic-btn" data-topic="Sports">
+                        <span class="topic-btn__icon">⚽</span>
+                        <span class="topic-btn__text">Sports</span>
+                    </button>
+                    <button class="topic-btn" data-topic="Movies">
+                        <span class="topic-btn__icon">🎬</span>
+                        <span class="topic-btn__text">Movies</span>
+                    </button>
+                    <button class="topic-btn" data-topic="Current Affairs">
+                        <span class="topic-btn__icon">📰</span>
+                        <span class="topic-btn__text">Current Affairs</span>
+                    </button>
+                    <button class="topic-btn" data-topic="Technology">
+                        <span class="topic-btn__icon">💻</span>
+                        <span class="topic-btn__text">Technology</span>
+                    </button>
+                    <button class="topic-btn" data-topic="Technical">
+                        <span class="topic-btn__icon">⚙️</span>
+                        <span class="topic-btn__text">Technical</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subcategory Selection Screen -->
+        <div id="subcategory-screen" class="screen">
+            <div class="screen__content">
+                <h2 class="screen__title">Choose Subcategory</h2>
+                <div class="subcategory-grid" id="subcategory-grid">
+                    <!-- Dynamically populated -->
+                </div>
+                <button class="btn btn--secondary back-btn" onclick="showTopicScreen()">← Back to Topics</button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="screen__content">
+                <div class="quiz-progress">
+                    <div class="progress-bar">
+                        <div class="progress-bar__fill" id="progress-fill"></div>
+                    </div>
+                    <span class="progress-text" id="progress-text">Question 1 of 5</span>
+                </div>
+
+                <div class="quiz-card">
+                    <h2 class="quiz-question" id="quiz-question">Loading question...</h2>
+                    <div class="quiz-options" id="quiz-options">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <div class="quiz-feedback" id="quiz-feedback">
+                    <!-- Feedback will be shown here -->
+                </div>
+
+                <button class="btn btn--primary" id="next-btn" style="display: none;" onclick="nextQuestion()">
+                    Next Question →
+                </button>
+                
+                <button class="btn btn--secondary back-btn" onclick="showSubcategoryScreen()">← Back</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="screen__content">
+                <div class="results-card">
+                    <h2 class="results-title">Quiz Complete!</h2>
+                    <div class="results-score">
+                        <div class="score-circle">
+                            <span class="score-number" id="final-score">0/0</span>
+                            <span class="score-percentage" id="score-percentage">0%</span>
+                        </div>
+                    </div>
+                    <div class="results-summary">
+                        <p class="results-topic" id="results-topic">Topic: </p>
+                        <p class="results-subcategory" id="results-subcategory">Category: </p>
+                        <p class="results-message" id="results-message">Great job!</p>
+                    </div>
+                    <div class="results-actions">
+                        <button class="btn btn--primary" onclick="restartQuiz()">Take Another Quiz</button>
+                        <button class="btn btn--secondary" onclick="showTopicScreen()">Change Topic</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2025 Quiz Master. Test your knowledge across various topics.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
